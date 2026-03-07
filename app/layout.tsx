@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Manrope } from "next/font/google";
+import { Questrial } from "next/font/google";
 
 import "./globals.css";
 
 import { Providers } from "@/components/providers";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"]
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-ibm-plex",
+const questrial = Questrial({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"]
+  weight: "400"
 });
 
 export const metadata: Metadata = {
@@ -24,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${manrope.variable} ${ibmPlexSans.variable}`}>
+      <body className={questrial.variable}>
         <Providers>{children}</Providers>
       </body>
     </html>
